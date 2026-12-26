@@ -1,0 +1,123 @@
+.reviewTable{container-type:inline-size}
+.reviewTable td,.reviewTable th{padding-inline:10px}
+.reviewTable .trActions div,.tradeMeta,.tradeMeta span,.reviewBias,.reviewBody h3,.checkRecord>div{display:flex;align-items:center}
+.reviewTable .trActions div{gap:5px;justify-content:flex-end}
+.reviewTable .trActions .textBtn{font-size:.87rem;gap:5px;min-height:38px}
+.reviewTable .trActions svg{width:16px}
+.reviewTable .trActual{font-weight:600;font-variant-numeric:tabular-nums}
+.reviewTable .trStrategy{max-width:140px}
+.reviewTable .trCheck .biasBadge{display:flex;width:fit-content;margin:4px 0 0;padding:2px 6px}
+.reviewTable tr:focus-within,.reviewTable tbody tr:hover{background:#a680ff0c}
+@container (max-width:1080px){
+  .tradeTable :is(.trStrategy,th:nth-child(8)){display:none}
+}
+@container (max-width:945px){
+  .tradeTable :is(.trCheck,th:nth-child(9)){display:none}
+}
+@container (max-width:850px){
+  .tradeTable :is(.trPrices,th:nth-child(3)){display:none}
+}
+@container (max-width:745px){
+  .tradeTable :is(.trPlan,th:nth-child(7)),.compactTrades :is(.trCheck,th:nth-child(6)){display:none}
+}
+@container (max-width:645px){
+  .reviewTable table,.reviewTable tbody{display:block}
+  .reviewTable thead{display:none}
+  .reviewTable tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 14px;padding:15px 16px;border-top:1px solid var(--line);align-items:center}
+  .reviewTable td,.reviewTable td:first-child,.reviewTable td:last-child{padding:0;border:0;max-width:unset}
+  .trSymbol{grid-area:1/1;overflow:hidden}
+  .trSide{grid-area:1/2;text-align:center}
+  .reviewTable td.trSide small{display:none}
+  .trResult{grid-area:1/3;text-align:right}
+  .trActual{grid-area:2/1/3/3}
+  .reviewTable td.trActual small{display:inline;margin-left:6px}
+  .trNet{grid-area:2/3;font-size:1.06rem}
+  .reviewTable .trActions{grid-area:3/1/4/4}
+  .reviewTable .trActions div{justify-content:space-between}
+  .reviewTable .trActions .textBtn{padding:4px 0}
+}
+dialog.tradeReview{width:min(898px,calc(100vw - 24px));max-height:94dvh}
+.tradeReview .modalTop h2{overflow-wrap:anywhere}
+.tradeReview .modalTop{padding-block:15px}
+.tradeReview .modalTop .icon{flex:none}
+.reviewBody{padding-block:19px 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:19px}
+.tradeMeta{gap:12px;flex-wrap:wrap;font-size:.92rem;color:#c9c8d6}
+.tradeMeta span{gap:7px}
+.tradeMeta .lucide{height:16px;width:16px;color:#999bae}
+.reviewStrategy{margin-left:auto;color:var(--accent);overflow-wrap:anywhere;min-width:0}
+.outcomeReview,.reviewPhase,.improvements,.savedChecks{background:#14151c;border:1px solid #32323f;border-radius:13px}
+.reviewBody dl,.reviewBody dd{margin:0}
+.reviewBody dt{color:#b7b7c8;font-size:.88rem}
+.reviewBody dd{font-variant-numeric:tabular-nums;font-weight:590;overflow-wrap:anywhere}
+.reviewNumbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:19px 20px;background:linear-gradient(112deg,#252233,#1c1c2b 66%,#242035);border-radius:12px 12px 0 0;gap:12px}
+.reviewNumbers>div+div{border-left:1px solid #414052;padding-left:20px}
+.reviewNumbers dd{font-size:clamp(1.26rem,2.2vw,1.73rem);line-height:1.35;letter-spacing:-.04em;margin:3px 0}
+.reviewNumbers .plannedValue{color:#c2aaff}
+.reviewNumbers small{display:block;color:#b0afc3;line-height:1.36}
+.reviewFacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:16px 20px}
+.reviewFacts dd{font-size:.965rem;margin-top:4px}
+.riskHelp{border-top:1px solid #2c2d39;padding:0 20px}
+.riskHelp summary,.savedChecks summary{color:#cfbaff;cursor:pointer;padding:12px 0;list-style:none;font-size:.889rem}
+.riskHelp summary::-webkit-details-marker,.savedChecks summary::-webkit-details-marker{display:none}
+.reviewBody details[open]>summary svg:last-child{transform:rotate(180deg)}
+.riskHelp p{font-size:.9rem;margin-bottom:12px;line-height:1.6}
+.reviewCharts{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.reviewPhase{min-width:0;padding:15px}
+.reviewPhase h3:before{content:'';width:4px;height:16px;border-radius:6px;background:var(--accent)}
+.reviewPhase:last-child h3:before{background:var(--green)}
+.reviewBody h3{gap:9px;font-size:1.02rem}
+.reviewPhase button{width:100%;margin-top:12px}
+.reviewPhase .savedChart{display:flex;position:relative;padding:0;aspect-ratio:16/9;background:#0d0e14;overflow:hidden}
+.savedChart img{display:block;width:100%;height:100%;object-fit:contain}
+.savedChart span{position:absolute;right:9px;bottom:9px;background:#12141ae8;display:flex;padding:7px;border-radius:8px;color:#edeaf6}
+.savedChart:hover span{background:var(--purple)}
+.chartMissing{border-style:dashed;min-height:74px;color:#bba5f4;background:#181822}
+.reviewBody .savedText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin-top:11px;color:#dbdae7}
+dialog.imageReview{width:min(96vw,1750px);max-height:96dvh}
+.chartViewport{overflow:auto;background:#090a10;max-height:calc(95dvh - 144px)}
+.chartViewport button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.chartViewport img{display:block;max-height:calc(95dvh - 148px);width:100%;object-fit:contain}
+.chartViewport .zoomed{width:200%;cursor:zoom-out}
+.chartViewport .zoomed img{max-height:none}
+.imageReview footer,.tradeReview>footer{padding-block:13px}
+.improvements{padding:17px 19px;background:#1e1b2b;border-color:#403656}
+.improvements h3 .lucide,.nextLesson .lucide{color:#bf9bff}
+.improvements>small{display:block;margin-top:4px;color:#b4b1c3}
+.reviewPoint{border-top:1px solid #383246;padding-top:12px;margin-top:13px}
+.reviewPoint h4{font-size:.94rem;color:#e0d3ff}
+.reviewPoint p{color:#cdcbdc;line-height:1.55;margin-top:3px;font-size:.933rem;overflow-wrap:anywhere}
+.nextLesson{padding:0 3px}
+.nextLesson button{padding:0;margin-top:4px}
+.savedChecks{padding:2px 15px}
+.savedChecks summary{color:#ddd9eb;font-weight:540;overflow-wrap:anywhere}
+.savedChecks summary span{min-width:0}
+.checkHistory{padding:5px 0 13px;display:grid;gap:12px}
+.checkHistory .reviewFacts{grid-template-columns:repeat(5,minmax(0,1fr));padding:0 0 5px}
+.checkHistory dd{font-weight:490;font-size:.9rem}
+.reviewBias{gap:10px;flex-wrap:wrap;color:#e0d9f6;font-size:.93rem}
+.checkRecord{border-top:1px solid var(--line);padding-top:12px}
+.checkRecord>div{gap:10px;margin-block:6px;color:#d4d2e2;font-size:.92rem;overflow-wrap:anywhere}
+.checkRecord>div svg{color:#9393a5;width:16px}
+@media(max-width:700px){
+  .reviewNumbers{padding:14px 12px;gap:7px}
+  .reviewNumbers>div+div{padding-left:9px}
+  .reviewFacts{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 12px}
+  .checkHistory .reviewFacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .riskHelp{padding-inline:12px}
+  .reviewBody{gap:13px}
+  .reviewCharts{grid-template-columns:minmax(0,1fr);gap:12px}
+  .reviewStrategy{margin-left:0}
+  .tradeMeta{gap:8px 10px}
+  .improvements,.reviewPhase{padding:14px}
+}
+@media(max-width:510px){
+  .reviewNumbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .reviewNumbers>div:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #413c55;padding-bottom:7px;gap:6px}
+  .reviewNumbers>div:first-child small{display:none}
+  .reviewNumbers>div:nth-child(2){border-left:0;padding:0}
+  .reviewBody dt{font-size:.84rem}
+  .reviewPhase .chartMissing{min-height:50px}
+  .tradeReview .modalBody{padding:13px}
+  .tradeReview .modalTop h2{font-size:1.03rem}
+  .tradeReview>footer button{padding-inline:11px}
+}

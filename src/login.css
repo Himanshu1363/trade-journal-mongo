@@ -1,0 +1,29 @@
+.accessPage{min-height:100svh;display:grid;place-items:center;padding:32px 24px;background:radial-gradient(ellipse at 35% 50%,#271e40 0,transparent 60%),var(--bg)}
+.accessShell{max-width:956px;width:100%;border-radius:22px;overflow:hidden;border:1px solid #363441;display:grid;grid-template-columns:1.04fr 1fr;background:#17181f;box-shadow:0 30px 80px #0005}
+.accessArt{position:relative;background:linear-gradient(155deg,#141023b5,transparent 54%,#18112835),url(/dusk.webp) 81% 55% / cover no-repeat;min-height:570px;padding:36px 37px}
+.accessArt .brand{color:#fff;text-shadow:0 1px 18px #0e0b27}
+.accessArt .brand img{filter:brightness(1.32)}
+.accessPanel{align-self:center;padding:50px clamp(30px,4.3vw,58px)}
+.accessPanel h1{font-size:clamp(1.78rem,3vw,2.07rem);margin-bottom:9px}
+.accessPanel p{color:#b2b2c3;font-size:1rem}
+.accessPanel form{display:grid;gap:18px;margin:28px 0 18px}
+.accessPanel .field{font-size:.94rem}
+.accessPanel input,.accessPanel .primary{min-height:48px;font-size:1rem}
+.accessPanel .primary{margin-top:6px}
+.accessPanel .textBtn{justify-self:center;margin-top:-9px}
+.passwordBox{display:block;position:relative}
+.passwordBox input{padding-right:48px}
+.passwordBox .icon{position:absolute;top:50%;right:7px;transform:translateY(-50%)}
+.loginMessage{font-size:.92rem}
+.accessPrivate{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:#aaaabc;font-size:.866rem;padding-top:21px}
+.accessPrivate svg{color:var(--accent);width:17px}
+.sideEnd .signOut{margin-bottom:8px}
+@media(max-width:950px){.sidebar button.signOut{display:flex}}
+@media(max-width:725px){
+ .accessPage{padding:16px}
+ .accessShell{grid-template-columns:1fr;max-width:480px}
+ .accessArt{min-height:132px;padding:21px 23px;background-position:center,78% 55%}
+ .accessPanel{padding:27px 24px}
+ .accessPanel form{margin:21px 0 14px;gap:16px}
+ .accessPanel .textBtn{min-height:40px}
+}

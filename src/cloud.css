@@ -1,0 +1,54 @@
+.connectScreen{max-width:490px;min-height:95svh;margin:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:20px}
+.connectScreen p,.transfer div span{color:#b0b0c0}
+.connectScreen a,.transferHelp a{text-decoration:underline;color:var(--accent);text-underline-offset:3px}
+.cloudStatus{background:transparent;color:#c9c6da;border:0;gap:10px;font-size:.89rem;font-weight:500;justify-content:flex-start;margin:0 15px 5px;width:calc(100% - 30px);padding:12px 16px}
+.cloudStatus .lucide{color:var(--green);width:21px;height:21px}
+.cloudStatus.saving .lucide{color:var(--accent)}
+.cloudStatus:is(.offline,.conflict,.error) .lucide{color:#efb86f}
+.sidebar .cloudStatus:hover{background:#ffffff09}
+.transfer{display:flex;align-items:center;gap:12px;min-width:0;background:#191923;padding:13px 14px 13px 20px;border:1px solid #323240;border-radius:13px}
+.transfer>.lucide{width:23px;height:23px;color:var(--accent)}
+.transfer div{display:flex;flex-direction:column;flex:1;gap:2px;font-size:.93rem}
+.transfer div span{font-size:.886rem}
+.transfer .secondary{background:#272037;color:#d0bbff;border-color:#483660;min-height:38px;font-size:.89rem}
+.transfer .secondary:hover{background:#34274d}
+.syncAlert{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;border:1px solid #684934;border-radius:12px;color:#ffd9a6;background:#2a2118;padding:15px 18px;font-size:.94rem}
+.syncAlert p{width:100%;color:#f4dcc4}
+.cloudTabs{display:flex;margin:18px 22px 0;padding:4px;gap:2px;border-radius:11px;background:var(--field);border:1px solid var(--line)}
+.cloudTabs button{background:transparent;color:#aaaabd;flex:1;min-height:36px;border:none;font-size:.9rem;padding:6px 8px}
+.cloudTabs button[aria-pressed=true]{color:#f4efff;background:#34284e}
+.cloudBody{gap:14px}
+.cloudBody .actions{gap:9px}
+.transferHelp{border-top:1px solid #34343f;margin-top:6px;padding-top:18px;display:grid;gap:10px}
+.transferHelp p{line-height:1.6}
+.transferHelp b,.cloudBody b{color:#eceaf8;font-weight:540}
+.saveRow{display:flex;align-items:center;gap:8px;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}
+.saveRow small{display:block;margin-top:3px}
+.draftRow{flex-wrap:wrap}
+@media(min-width:951px){
+ .slim .cloudStatus{padding-inline:0;justify-content:center}
+ .slim .cloudStatus span{display:none}
+}
+@media(max-width:950px){
+ .mobileBar .cloudStatus{width:auto;margin:0 6px 0 auto;padding:7px 10px;gap:7px;font-size:.84rem}
+ .mobileBar .cloudStatus .lucide{width:19px;height:19px}
+ .sidebar .cloudStatus{margin-bottom:13px}
+}
+@media(max-width:650px){
+ .transfer{display:grid;grid-template-columns:1fr auto;gap:9px;padding:13px 12px 13px 16px}
+ .transfer>.lucide{display:none}
+ .transfer .icon{grid-area:1/2;align-self:start}
+ .transfer .secondary{justify-self:flex-start;grid-column:1/-1;padding:7px 12px}
+ .cloudTabs{margin:12px 14px 0}
+ .cloudTabs button{font-size:.86rem;padding:5px 6px}
+}
+@media(max-width:430px){
+ .mobileBar .cloudStatus{padding:5px;margin-right:5px;font-size:.8rem}
+ .mobileBar .brand{font-size:1.11rem;gap:6px}
+ .mobileBar .brand img{height:28px;width:28px}
+ .cloudBody .actions button{padding:10px;font-size:.875rem}
+}
+@media(max-width:360px){
+ .mobileBar .cloudStatus span{display:none}
+ .cloudTabs button{font-size:.8rem;padding-inline:3px}
+}
