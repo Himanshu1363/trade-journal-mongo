@@ -1,5 +1,5 @@
 import React,{useState} from 'react'
-import {Pencil,Maximize2,ClipboardCheck,ChevronDown,Check,Minus,Lightbulb,ImagePlus,CalendarDays,Clock3,NotebookPen,ZoomIn,ZoomOut} from 'lucide-react'
+import {Pencil,Maximize2,ClipboardCheck,ChevronDown,Check,Minus,Lightbulb,ImagePlus,CalendarDays,Clock3,NotebookPen,ZoomIn,ZoomOut,Trash2} from 'lucide-react'
 import {dateString,progress,ratio,closed,cash,shade} from './model.js'
 import {riskReward,rText} from './risk.js'
 import {resultFor} from './trade.js'
@@ -65,7 +65,7 @@ function TradeImage({src,title,edit}){
   </>
 }
 
-export default function TradeReview({trade:t,close,edit}){
+export default function TradeReview({trade:t,close,edit,remove,deleteDisabled}){
   const points=reviewPoints(t)
   const result=resultFor(t.pnl)
   const charts=(phase,title,note)=><section className="reviewPhase">
@@ -93,6 +93,6 @@ export default function TradeReview({trade:t,close,edit}){
       </section>
       {t.checklist&&<SavedChecklist c={t.checklist}/>}
     </div>
-    <footer><button onClick={close}>Close review</button><button className="primary" onClick={edit}><Pencil/>{closed(t)?'Edit trade':'Finish trade'}</button></footer>
+    <footer>{remove&&<button className="deleteTradeBtn" title="Delete trade" aria-label="Delete trade" disabled={deleteDisabled} onClick={remove}><Trash2/>Delete trade</button>}<button onClick={close}>Close review</button><button className="primary" onClick={edit}><Pencil/>{closed(t)?'Edit trade':'Finish trade'}</button></footer>
   </Modal>
 }

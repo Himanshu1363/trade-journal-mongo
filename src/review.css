@@ -121,3 +121,21 @@ dialog.imageReview{width:min(96vw,1750px);max-height:96dvh}
   .tradeReview .modalTop h2{font-size:1.03rem}
   .tradeReview>footer button{padding-inline:11px}
 }
+
+/* Keep deletion controls visible on every screen, without relying on icon tooltips. */
+.journalDeleteBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+button.deleteMonthBtn,button.deleteTradeBtn{color:var(--red);background:#ff80930d;border-color:#ae465b70}
+button.deleteMonthBtn:hover:not(:disabled),button.deleteTradeBtn:hover:not(:disabled){color:#ffb2bf;background:#ff809320;border-color:#dc7186}
+button.deleteTradeBtn{font-size:.83rem;gap:5px;padding:6px 9px;min-height:38px}
+.reviewTable .trActions{max-width:none}
+.reviewTable .trActions div{flex-wrap:wrap}
+.reviewTable .trActions button{flex:none}
+.tradeReview>footer{flex-wrap:wrap}
+@container (min-width:646px) and (max-width:820px){
+  .reviewTable .trActions div{justify-content:flex-end;max-width:170px;margin-left:auto}
+}
+@media(max-width:645px){
+  .journalDeleteBar{padding:12px 15px}
+  .journalDeleteBar button{width:100%}
+  .journalDeleteBar small{font-size:.79rem}
+}

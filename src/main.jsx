@@ -4,10 +4,11 @@ import React,{useEffect,useState,useRef,useSyncExternalStore} from 'react'
 import {JournalSession} from './session.js'
 import {CloudStatus,Transfer,Preferences,SyncAlert} from './CloudControls'
 import {readCloud} from './cloud.js'
-import {LogOut,SquareCheckBig,LayoutDashboard,BookOpen,ChartNoAxesCombined,PanelLeftClose,PanelLeftOpen,Settings2,Settings,Menu,X,Database,Download,Upload,CheckCircle2,HardDrive,CalendarDays} from 'lucide-react'
-import {initialState,validBackup,today,dateString,closed} from './model'
+import {applyMonthlyDeletion,applyTradeDeletion} from './monthly.js'
+import {LogOut,SquareCheckBig,LayoutDashboard,BookOpen,ChartNoAxesCombined,PanelLeftClose,PanelLeftOpen,Settings2,Settings,Menu,X,Database,Download,Upload,CheckCircle2,HardDrive,CalendarDays,Trash2} from 'lucide-react'
+import {initialState,validBackup,today,dateString,closed,cash,shade} from './model'
 
-import {Modal,Confirm} from './ui'
+import {Modal} from './ui'
 import Checklist from './Checklist'
 import Journal from './Journal'
 import TradeForm from './TradeForm'
@@ -52,6 +53,16 @@ function App({session,signOut}) {
   }
   const review=trade=>set({type:'review',id:trade.id})
   const selected=modal?.type==='review'&&data.trades.find(t=>t.id===modal.id)
+  const canDelete=sync.status==='ready'&&!sync.dirty
+  const remove=trade=>set({type:'delete',trade,reviewed:data})
+  const deletionReady=canDelete&&modal?.reviewed===data&&data.trades.includes(modal.trade)
+  function confirmDelete(){
+    if(!applyTradeDeletion(session,modal.reviewed,modal.trade)){
+      toast('Journal changed or is syncing. Reopen the trade and try again.')
+      return
+    }
+    close();toast('Trade removed. Saving…')
+  }
   const props={data,update,toast,log,review,settings}
   const initials=data.name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase()
   const brand=<a className="brand" href="#checklist" aria-label="Tradeframe checklist" onClick={()=>show(false)}><img src="/mark.svg" width="36" height="36" alt=""/><span>Tradeframe</span></a>
@@ -73,12 +84,20 @@ function App({session,signOut}) {
     </aside>
     <main><div className="page">
       <SyncAlert sync={sync} session={session} settings={settings}/>
-      {page==='checklist'?<Checklist {...props} transfer={!sync.revision&&!sync.dirty&&<Transfer open={()=>settings()}/>} log={()=>log(null,true)} editTrade={t=>log(t)}/>:page==='journal'?<Journal {...props}/>:page==='dashboard'?<Dashboard {...props}/>:<Analytics {...props}/>}
+      {page==='checklist'?<Checklist {...props} transfer={!sync.revision&&!sync.dirty&&<Transfer open={()=>settings()}/>} log={()=>log(null,true)} editTrade={t=>log(t)}/>:page==='journal'?<Journal {...props} remove={remove} sync={sync} removeMonth={(reviewed,month,includeOpen)=>applyMonthlyDeletion(session,reviewed,month,includeOpen)}/>:page==='dashboard'?<Dashboard {...props}/>:<Analytics {...props}/>}
     </div></main>
     {modal?.type==='settings'&&<Preferences sync={sync} session={session} toast={toast} tab={modal.tab} close={close}/>}
-    {selected&&<TradeReview trade={selected} close={close} edit={()=>set({type:'trade',trade:selected,returnToReview:true})}/>}
-    {modal?.type==='trade'&&<TradeForm {...modal} data={data} close={modal.returnToReview?()=>review(modal.trade):close} save={saveTrade} remove={()=>set({...modal,type:'delete'})}/>}
-    {modal?.type==='delete'&&<Confirm close={close} title="Delete trade?" body={'Remove this '+modal.trade.symbol+' trade from your journal? Recent saves may still include the trade and its screenshots.'} action="Delete trade" danger confirm={()=>{update({trades:data.trades.filter(t=>t.id!==modal.trade.id)},'Trade deleted');close();toast('Trade deleted')}}/>}
+    {selected&&<TradeReview trade={selected} close={close} remove={()=>remove(selected)} deleteDisabled={!canDelete} edit={()=>set({type:'trade',trade:selected,returnToReview:true})}/>}
+    {modal?.type==='trade'&&<TradeForm {...modal} data={data} close={modal.returnToReview?()=>review(modal.trade):close} save={saveTrade} remove={()=>remove(modal.trade)}/>}
+    {modal?.type==='delete'&&<Modal title="Delete this trade?" close={close}>
+      <div className="modalBody stack">
+        <strong>{modal.trade.symbol} · {modal.trade.side} · {dateString(modal.trade.date)}</strong>
+        <p>Net P&amp;L: <b className={shade(modal.trade.pnl)}>{closed(modal.trade)?cash(modal.trade.pnl):'Open trade'}</b></p>
+        <p>Only this trade will be removed from your journal and analytics on every device. Earlier saves and screenshots may remain in storage.</p>
+        {!deletionReady&&<p className="amber" role="status">Wait for the cloud save. If this trade has changed, close and reopen it.</p>}
+      </div>
+      <footer><button onClick={close}>Cancel</button><button className="danger" disabled={!deletionReady} onClick={confirmDelete}><Trash2/>Delete trade</button></footer>
+    </Modal>}
     {msg&&<div className="toast" role="status"><CheckCircle2/>{msg}</div>}
   </div>
 }
